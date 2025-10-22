@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<br>
+<div class="container">
+    <div class="jumbotron">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card card-body">
+                    <img src="https://t4.ftcdn.net/jpg/02/02/78/81/360_F_202788149_9sndfcPPme9zROSmyLFma2UMYaM.jpg"
+                        style="height: 500px;height: 400px;">
+                    <h4>Thank you for Applying! Your Data was Received</h4>
+                    {% if application %}
+                    <a href="{% url 'jobpostdata:download_application_pdf' application.id %}"
+                        class="btn btn-success download-pdf-btn" data-application-id="{{ application.id }}"
+                        style="width:200px;">
+                        <i class="fas fa-file-pdf"></i> Download Application as PDF
+                    </a>
+                    {% endif %}
+                    <a href="{% url 'userapp:home' %}" class="btn btn-primary" style="width:200px;">Back</a>
+                    {{ form.as_p }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Handle PDF download buttons
+        const downloadButtons = document.querySelectorAll('.download-pdf-btn');
+
+        downloadButtons.forEach(button => {
+            button.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const applicationId = this.getAttribute('data-application-id');
+                const downloadUrl = this.getAttribute('href');
+
+                // Show loading state
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading...';
+                this.disabled = true;
+
+                // Method 1: Try fetch with blob
+                fetch(downloadUrl)
+                    .then(response => {
+                        if (response.ok) {
+                            return response.blob();
+                        }
+                        throw new Error('Network response was not ok');
+                    })
+                    .then(blob => {
+                        // Create download link
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.style.display = 'none';
+                        a.href = url;
+                        a.download = `job_application_${applicationId}.pdf`;
+                        document.body.appendChild(a);
+                        a.click();
+                        window.URL.revokeObjectURL(url);
+                        document.body.removeChild(a);
+
+                        // Restore button state
+                        this.innerHTML = originalText;
+                        this.disabled = false;
+                    })
+                    .catch(error => {
+                        console.error('Download failed:', error);
+
+                        // Method 2: Fallback to iframe
+                        const iframe = document.createElement('iframe');
+                        iframe.style.display = 'none';
+                        iframe.src = downloadUrl;
+                        document.body.appendChild(iframe);
+
+                        setTimeout(() => {
+                            document.body.removeChild(iframe);
+                            this.innerHTML = originalText;
+                            this.disabled = false;
+                        }, 2000);
+                    });
+            });
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,377 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Enhanced Job Display Page Styling */
+    body {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        font-family: 'Poppins', sans-serif;
+        min-height: 100vh;
+    }
+
+    /* Main Container Styling */
+    .job-detail-container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 24px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 3rem;
+        margin: 2rem 0;
+        animation: slideInUp 0.8s ease-out;
+    }
+
+    @keyframes slideInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Job Title Styling */
+    .job-title {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        position: relative;
+        line-height: 1.2;
+    }
+
+    .job-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #3498db, #2ecc71, #9b59b6);
+        animation: expandWidth 2s ease-out 0.5s forwards;
+        border-radius: 2px;
+        box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+    }
+
+    @keyframes expandWidth {
+        to {
+            width: 100%;
+        }
+    }
+
+    /* Job Info Cards */
+    .job-info-card {
+        background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(46, 204, 113, 0.1) 100%);
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin: 1rem 0;
+        border: 1px solid rgba(52, 152, 219, 0.2);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .job-info-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.6s;
+    }
+
+    .job-info-card:hover::before {
+        left: 100%;
+    }
+
+    .job-info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(52, 152, 219, 0.2);
+        border-color: rgba(52, 152, 219, 0.4);
+    }
+
+    /* Job Info Items */
+    .job-info-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        padding: 0.8rem;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.3s ease;
+    }
+
+    .job-info-item:hover {
+        background: rgba(255, 255, 255, 0.95);
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .job-info-item img {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .job-info-item:hover img {
+        transform: scale(1.1);
+    }
+
+    .job-info-label {
+        font-weight: 600;
+        color: #2c3e50;
+        min-width: 100px;
+    }
+
+    .job-info-value {
+        color: #34495e;
+        font-weight: 500;
+    }
+
+    /* Description Section */
+    .job-description {
+        background: linear-gradient(135deg, rgba(155, 89, 182, 0.1) 0%, rgba(52, 152, 219, 0.1) 100%);
+        border-radius: 16px;
+        padding: 2rem;
+        margin: 2rem 0;
+        border: 1px solid rgba(155, 89, 182, 0.2);
+        position: relative;
+    }
+
+    .job-description h4 {
+        color: #2c3e50;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+    }
+
+    .job-description p {
+        color: #34495e;
+        line-height: 1.8;
+        font-size: 1.1rem;
+        margin: 0;
+    }
+
+    /* Button Styling */
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .btn-apply {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 15px 30px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: white;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .btn-apply::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.6s;
+    }
+
+    .btn-apply:hover::before {
+        left: 100%;
+    }
+
+    .btn-apply:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(40, 167, 69, 0.4);
+        background: linear-gradient(135deg, #20c997 0%, #28a745 100%);
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn-back {
+        background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 15px 30px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: white;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(108, 117, 125, 0.3);
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .btn-back::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.6s;
+    }
+
+    .btn-back:hover::before {
+        left: 100%;
+    }
+
+    .btn-back:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(108, 117, 125, 0.4);
+        background: linear-gradient(135deg, #495057 0%, #6c757d 100%);
+        color: white;
+        text-decoration: none;
+    }
+
+    /* Divider Styling */
+    .job-divider {
+        border: none;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #3498db, #2ecc71, #9b59b6, transparent);
+        margin: 2rem 0;
+        border-radius: 2px;
+        box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .job-detail-container {
+            padding: 2rem;
+            margin: 1rem 0;
+        }
+
+        .job-title {
+            font-size: 2rem;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+
+        .btn-apply,
+        .btn-back {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .job-detail-container {
+            padding: 1.5rem;
+        }
+
+        .job-title {
+            font-size: 1.8rem;
+        }
+
+        .job-info-item {
+            flex-direction: column;
+            text-align: center;
+            gap: 0.5rem;
+        }
+
+        .job-info-label {
+            min-width: auto;
+        }
+    }
+
+    /* Loading Animation */
+    .loading-shimmer {
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+        0% {
+            background-position: -200% 0;
+        }
+
+        100% {
+            background-position: 200% 0;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="job-detail-container">
+        <h1 class="job-title">{{ details.job_title }}</h1>
+
+        <div class="job-info-card">
+            <div class="job-info-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/17/17736.png" alt="Company">
+                <span class="job-info-label">Company:</span>
+                <span class="job-info-value">{{ details.company }}</span>
+            </div>
+
+            <div class="job-info-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/17/17736.png" alt="Location">
+                <span class="job-info-label">Location:</span>
+                <span class="job-info-value">{{ details.location }}</span>
+            </div>
+
+            <div class="job-info-item">
+                <img src="https://icons.veryicon.com/png/o/miscellaneous/x/my-salary.png" alt="Salary">
+                <span class="job-info-label">Salary:</span>
+                <span class="job-info-value">{{ details.salary }}</span>
+            </div>
+
+            <div class="job-info-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_g4r7-apf0hG38cZ9T2ggHqkgsrjlCy9q3Gy7FjeuCC83KfU1gkb7L2cfg4KjU5myQ-E&usqp=CAU"
+                    alt="Type">
+                <span class="job-info-label">Type:</span>
+                <span class="job-info-value">{{ details.type }}</span>
+            </div>
+
+            <div class="job-info-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/17/17736.png" alt="Posted">
+                <span class="job-info-label">Posted:</span>
+                <span class="job-info-value">{{ details.posted_on }}</span>
+            </div>
+        </div>
+
+        <div class="job-divider"></div>
+
+        <div class="job-description">
+            <h4>📋 Job Description</h4>
+            <p>{{ details.description }}</p>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{% url 'jobpostdata:apply' pk=details.pk %}" class="btn-apply">
+                🚀 Apply Now
+            </a>
+            <a href="{% url 'userapp:home' %}" class="btn-back">
+                ← Back to Home
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

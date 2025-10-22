@@ -1,0 +1,49 @@
+body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+}
+
+.admin-logout-card {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+    padding: 40px 32px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+}
+
+.admin-logout-card h1 {
+    color: #1a1a2e;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.admin-logout-card p {
+    color: #495057;
+    font-size: 1.1rem;
+    margin-bottom: 24px;
+}
+
+.admin-logout-card a {
+    display: inline-block;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    box-shadow: 0 2px 8px rgba(26, 26, 46, 0.12);
+}
+
+.admin-logout-card a:hover {
+    background: linear-gradient(135deg, #16213e 0%, #0f3460 50%, #1a1a2e 100%);
+    transform: translateY(-2px);
+}

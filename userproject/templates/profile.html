@@ -1,0 +1,485 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+
+<style>
+    /* Premium Profile Page Styling */
+    body {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 50%, #dee2e6 100%);
+        font-family: 'Poppins', sans-serif;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    /* Profile page specific container - avoid navbar conflicts */
+    .profile-page-container {
+        padding: 2rem 0;
+        position: relative;
+        z-index: 1;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+
+
+    /* Use base template container styles for navbar compatibility */
+    .container {
+        /* Inherit base template container styles */
+    }
+
+    .jumbotron {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+
+
+    .card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(15px);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow: hidden;
+        position: relative;
+    }
+
+
+
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-body {
+        padding: 2.5rem;
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, #495057 0%, #6c757d 100%);
+        color: white;
+        padding: 1.5rem;
+        font-weight: 700;
+        font-size: 1.2rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(73, 80, 87, 0.3);
+    }
+
+
+
+    h2 {
+        background: linear-gradient(135deg, #495057, #6c757d);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 800;
+        margin-bottom: 2rem;
+        font-size: 2.2rem;
+        text-align: center;
+        position: relative;
+    }
+
+    h2::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, #495057, #6c757d);
+        border-radius: 2px;
+    }
+
+    .circular-image1 {
+        border-radius: 50%;
+        height: 280px;
+        width: 280px;
+        object-fit: cover;
+        display: block;
+        margin: 0 auto;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        border: 5px solid rgba(255, 255, 255, 0.9);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .circular-image1:hover {
+        transform: scale(1.02);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        border-color: #007bff;
+    }
+
+    /* Profile Info Styling */
+    .profile-info {
+        background: linear-gradient(135deg, rgba(40, 167, 69, 0.05), rgba(32, 201, 151, 0.05));
+        border-radius: 16px;
+        padding: 1.5rem;
+        border: 1px solid rgba(40, 167, 69, 0.1);
+    }
+
+    .profile-info p {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        padding: 1rem 1.2rem;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 12px;
+        border-left: 4px solid #28a745;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .profile-info p:hover {
+        transform: translateX(3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-info strong {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 700;
+    }
+
+    .profile-info p {
+        color: #111 !important;
+    }
+
+    /* Button Styling */
+    .btn {
+        padding: 15px 30px !important;
+        border-radius: 15px !important;
+        font-weight: 700 !important;
+        font-size: 1.1rem !important;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        border: none !important;
+        position: relative !important;
+        overflow: hidden !important;
+        text-decoration: none !important;
+        letter-spacing: 0.5px !important;
+    }
+
+    .btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .btn:hover::before {
+        left: 100%;
+    }
+
+    .btn-dark {
+        background: linear-gradient(135deg, #17a2b8 0%, #138496 100%) !important;
+        color: white !important;
+        box-shadow: 0 8px 25px rgba(23, 162, 184, 0.3) !important;
+    }
+
+    .btn-dark:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 8px 20px rgba(23, 162, 184, 0.3) !important;
+        background: linear-gradient(135deg, #138496 0%, #17a2b8 100%) !important;
+        color: white !important;
+        text-decoration: none !important;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+        color: white !important;
+        box-shadow: 0 6px 15px rgba(40, 167, 69, 0.3) !important;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3) !important;
+        background: linear-gradient(135deg, #20c997 0%, #28a745 100%) !important;
+        color: white !important;
+        text-decoration: none !important;
+    }
+
+    /* Jobs Applied Section Styling */
+    .jobs-applied-section .card {
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        margin-top: 2rem;
+        background: linear-gradient(135deg, #e3f0ff 0%, #b6d0f7 100%) !important;
+    }
+
+    .jobs-applied-section>.card {
+        background: linear-gradient(135deg, #e3f0ff 0%, #b6d0f7 100%) !important;
+        border: 2px solid #3399ff !important;
+    }
+
+    .jobs-applied-section .table {
+        background-color: rgba(255, 255, 255, 0.95);
+        font-size: 1.1rem;
+        border: none;
+        margin-bottom: 0;
+    }
+
+    .jobs-applied-section .table th,
+    .jobs-applied-section .table td {
+        padding: 1.2rem;
+        text-align: center;
+        vertical-align: middle;
+        border: none;
+        border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .jobs-applied-section .table th {
+        background: linear-gradient(135deg, rgba(108, 117, 125, 0.1), rgba(73, 80, 87, 0.1));
+        color: #495057;
+        font-weight: 700;
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .jobs-applied-section .table tr:hover {
+        background: linear-gradient(135deg, rgba(108, 117, 125, 0.05), rgba(73, 80, 87, 0.05));
+    }
+
+    .jobs-applied-section .badge {
+        background: linear-gradient(135deg, #6c757d 0%, #495057 100%) !important;
+        color: white !important;
+        padding: 10px 20px !important;
+        font-size: 1rem !important;
+        border-radius: 25px !important;
+        font-weight: 700 !important;
+        box-shadow: 0 6px 20px rgba(108, 117, 125, 0.3) !important;
+        border: none !important;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .jobs-applied-section .alert-info {
+        background: linear-gradient(135deg, rgba(108, 117, 125, 0.1), rgba(73, 80, 87, 0.1)) !important;
+        color: #495057 !important;
+        padding: 2rem !important;
+        font-size: 1.2rem !important;
+        border-radius: 16px !important;
+        margin-top: 1rem !important;
+        border-left: 5px solid #6c757d !important;
+        font-weight: 600 !important;
+        border: 1px solid rgba(108, 117, 125, 0.2) !important;
+        text-align: center;
+    }
+
+    /* Blog Post Link Styling */
+    .blog-post-link {
+        display: inline-block;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
+        border-radius: 50%;
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 8px 25px rgba(23, 162, 184, 0.3);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 1rem;
+    }
+
+    .blog-post-link::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .blog-post-link:hover::before {
+        left: 100%;
+    }
+
+    .blog-post-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(111, 66, 193, 0.3);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .jumbotron {
+            padding: 2rem;
+        }
+
+        .circular-image1 {
+            height: 220px;
+            width: 220px;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .jumbotron {
+            padding: 1.5rem;
+        }
+
+        .circular-image1 {
+            height: 200px;
+            width: 200px;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+        }
+
+        .btn {
+            padding: 12px 24px !important;
+            font-size: 1rem !important;
+        }
+    }
+
+    .jobs-applied-section {
+        /* reverted: no background, border-radius, or extra padding */
+    }
+
+    .jobs-applied-section,
+    .jobs-applied-section .card,
+    .jobs-applied-section .card-header,
+    .jobs-applied-section .card-body,
+    .jobs-applied-section .table,
+    .jobs-applied-section .table th,
+    .jobs-applied-section .table td {
+        color: #183153 !important;
+    }
+
+    .jobs-applied-section .table th {
+        background: #e3eafc !important;
+        color: #183153 !important;
+    }
+
+    .jobs-applied-section .badge-info,
+    .jobs-applied-section .badge {
+        background: #3399ff !important;
+        color: #fff !important;
+    }
+
+    .jobs-applied-section .card-header {
+        background: linear-gradient(90deg, #20c997 0%, #17a2b8 100%) !important;
+        color: #fff !important;
+        font-weight: 800;
+        font-size: 1.25rem;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid #138496 !important;
+    }
+</style>
+
+{% if userprofile %}
+<div class="container profile-page-container">
+    <div class="jumbotron">
+        <div class="row">
+            <!-- Left Column -->
+            <div class="col-md-6">
+                <div class="card card-body mb-4">
+                    <h2>{{ request.user.username }}'s Profile</h2>
+                    <hr>
+                    <div class="profile-info">
+                        <p><strong>Email:</strong> {{ request.user.email }}</p>
+                        <p><strong>First Name:</strong> {{ request.user.first_name }}</p>
+                        <p><strong>Last Name:</strong> {{ request.user.last_name }}</p>
+                        <p><strong>Address:</strong> {{ userprofile.address }}</p>
+                    </div>
+                    <hr>
+                    <div class="row mb-2">
+                        <div class="col-md-6 mb-2">
+                            <a href="{% url 'userapp:update' %}" class="btn w-100"
+                                style="background:#007bff !important; border-color:#007bff !important; color:#fff !important;">Update</a>
+                        </div>
+                        <div class="col-md-6">
+                            <a href="{% url 'userapp:home' %}" class="btn w-100"
+                                style="background:#343a40 !important; border-color:#343a40 !important; color:#fff !important;">Back</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jobs You Have Applied -->
+                <div class="jobs-applied-section">
+                    <div class="card">
+                        {% if userjobs %}
+                        <div class="card-header" style="background:#343a40 !important; color:#fff !important;">Jobs You
+                            Have Applied</div>
+                        <div class="card-body p-0">
+                            <table class="table table-bordered table-striped table-sm mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Job Title</th>
+                                        <th>Status</th>
+                                        <th>Applied On</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for i in userjobs %}
+                                    <tr>
+                                        <td>{{ i.jobtitle }}</td>
+                                        <td><span class="badge badge-info">{{ i.get_status_display }}</span></td>
+                                        <td>{{ i.application_date|date:'d M Y' }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <div class="alert alert-info">You have not applied to any jobs yet.</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-md-4 offset-md-1">
+                <div class="card card-body">
+                    <a class="blog-post-link" href="{% url 'userapp:blogpost' %}" title="Create Blog Post"
+                        style="background:#343a40 !important;">
+                        <i class="fas fa-plus"
+                            style="color: white; font-size: 24px; line-height: 60px; text-align: center; display: block;"></i>
+                    </a>
+
+                    <div class="circular-image1 mt-3">
+                        {% if userprofile.user_img %}
+                        <img src="{{ userprofile.user_img.url }}" alt="User Image" class="circular-image1">
+                        {% else %}
+                        <img src="{% static 'images/image.png' %}" alt="Default Image" class="circular-image1">
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endif %}
+{% endblock %}

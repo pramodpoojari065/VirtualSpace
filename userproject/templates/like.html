@@ -1,0 +1,340 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load tz %}
+
+<style>
+    /* Enhanced Like Page Styling */
+    body {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        font-family: 'Poppins', sans-serif;
+        min-height: 100vh;
+    }
+
+    /* Page Header Styling */
+    .page-top {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 3rem 2rem;
+        margin-bottom: 3rem;
+        animation: slideInDown 0.8s ease-out;
+    }
+
+    @keyframes slideInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .page-name h1 {
+        background: linear-gradient(45deg, #495057, #6c757d);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        position: relative;
+    }
+
+    .page-name h1::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 0;
+        height: 4px;
+        background: linear-gradient(45deg, #495057, #6c757d);
+        animation: expandWidth 2s ease-out 0.5s forwards;
+        border-radius: 2px;
+    }
+
+    @keyframes expandWidth {
+        to {
+            width: 100%;
+        }
+    }
+
+    .page-name p {
+        font-size: 1.2rem;
+        color: #6c757d;
+        font-weight: 500;
+    }
+
+    /* Blog Cards Styling */
+    .card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 16px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(10px);
+        transition: all 0.4s ease;
+        overflow: hidden;
+        height: 100%;
+        animation: fadeInUp 0.8s ease-out;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .card-img-top {
+        height: 200px;
+        object-fit: cover;
+        transition: all 0.4s ease;
+    }
+
+    .card:hover .card-img-top {
+        transform: scale(1.05);
+    }
+
+    .card-body {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+    }
+
+    .card-title {
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+        line-height: 1.4;
+    }
+
+    .card-text {
+        color: #6c757d;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        flex-grow: 1;
+    }
+
+    /* Author Section Styling */
+    .author {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .profile-pic {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .details p {
+        font-weight: 600;
+        color: #495057;
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    .details small {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+
+    /* Button Styling */
+    .btn-primary {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 12px 24px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
+    }
+
+    .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.6s;
+    }
+
+    .btn-primary:hover::before {
+        left: 100%;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(40, 167, 69, 0.4);
+        background: linear-gradient(135deg, #20c997 0%, #28a745 100%);
+    }
+
+    /* No Posts Message */
+    .no-blogs {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 16px;
+        padding: 3rem;
+        text-align: center;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .no-blogs p {
+        font-size: 1.2rem;
+        color: #6c757d;
+        margin: 0;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .page-top {
+            padding: 2rem 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .page-name h1 {
+            font-size: 2.5rem;
+        }
+
+        .card-body {
+            padding: 1.2rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .page-top {
+            padding: 1.5rem 1rem;
+        }
+
+        .page-name h1 {
+            font-size: 2rem;
+        }
+
+        .card-img-top {
+            height: 180px;
+        }
+    }
+
+    /* Staggered Animation for Cards */
+    .col-md-4:nth-child(1) .card {
+        animation-delay: 0.1s;
+    }
+
+    .col-md-4:nth-child(2) .card {
+        animation-delay: 0.2s;
+    }
+
+    .col-md-4:nth-child(3) .card {
+        animation-delay: 0.3s;
+    }
+
+    .col-md-4:nth-child(4) .card {
+        animation-delay: 0.4s;
+    }
+
+    .col-md-4:nth-child(5) .card {
+        animation-delay: 0.5s;
+    }
+
+    .col-md-4:nth-child(6) .card {
+        animation-delay: 0.6s;
+    }
+</style>
+
+<!-- Display search results or other content here -->
+
+<main style="padding-top:0 !important; margin-top:0 !important;">
+    <div class="container" style="margin-top:0 !important; padding-top:0 !important;">
+        <div class="page-top">
+            <div class="top flex">
+                <div class="page-name">
+                    <h1 style="margin-top:0 !important; padding-top:0 !important; font-size:3.5rem; font-weight:bold;">
+                        Liked Posts</h1>
+                    {% if liked_posts %}
+                    <p class="mb-4 text-muted">Total liked posts: {{ liked_posts|length }}</p>
+                    {% else %}
+                    <p class="mb-4 text-muted">No liked posts yet</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        {% if liked_posts %}
+        <div class="row mt-4">
+            {% for blog in liked_posts %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    {% if blog.image %}
+                    <img src="{{blog.image.url}}" class="card-img-top" alt="{{ blog.post_title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{blog.post_title}}</h5>
+                        <p class="card-text">{{ blog.description|truncatewords:20 }}</p>
+                        <div class="author">
+                            <div class="profile-pic">
+                                {% if blog.author_name.userdetails.user_img %}
+                                <img src="{{blog.author_name.userdetails.user_img.url}}" style="height: 100%;" alt="" />
+                                {% endif %}
+                            </div>
+                            <div class="details">
+                                <p>{{blog.author_name.first_name}}</p>
+                                <small>{{ blog.time|timezone:blog.time_zone|date:"F j, Y H:i" }}</small>
+                            </div>
+                        </div>
+                        <a href="{% url 'userapp:blogdetails' blog.id %}" class="btn btn-primary">Read More</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="no-blogs">
+                    <p>You Have Not Liked Any Post Yet</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</main>
+
+{% endblock %}

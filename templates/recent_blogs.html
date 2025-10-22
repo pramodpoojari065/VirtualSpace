@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<main style="padding-top: 70px;">
+    <div class="container">
+        <h2>Recent Blogs (Last 3 Days)</h2>
+        {% if recent_blogs %}
+        {% for i in recent_blogs %}
+        <p class="tag">
+            <a style="color: white;" href="{% url 'userapp:blogdetails' i.id  %}">{{i.post_title}}</a>
+        </p>
+        {% endfor %}
+        {% else %}
+        <p>No recent blogs found.</p>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}

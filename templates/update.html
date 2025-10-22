@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <br>
+    <div class="container">
+        <div class="jumbotron">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card card-body">
+                        <h3 class="mb-4">Update Profile</h3>
+
+                        <!-- User Information -->
+                        <h5 class="border-bottom pb-2">User Information</h5>
+                        {% for field in form %}
+                        <div class="form-group">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                            <div class="text-danger">
+                                {% for error in field.errors %}
+                                <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+
+                        <!-- Profile Information -->
+                        <h5 class="border-bottom pb-2 mt-4">Profile Information</h5>
+                        {% for field in form1 %}
+                        <div class="form-group">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {% if field.name == 'user_img' %}
+                            <div class="custom-file">
+                                {{ field }}
+                                <small class="form-text text-muted">Upload a new profile image (JPG, PNG, GIF)</small>
+                            </div>
+                            {% else %}
+                            {{ field }}
+                            {% endif %}
+                            {% if field.errors %}
+                            <div class="text-danger">
+                                {% for error in field.errors %}
+                                <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+
+                        <!-- Current Profile Image Preview -->
+                        {% if user.userdetails.user_img %}
+                        <div class="form-group">
+                            <label>Current Profile Image:</label>
+                            <div class="mt-2">
+                                <img src="{{ user.userdetails.user_img.url }}" alt="Current Profile"
+                                    style="max-width: 150px; max-height: 150px; border-radius: 10px; border: 2px solid #ddd;">
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-warning btn-lg">
+                                <i class="fas fa-save"></i> Update Profile
+                            </button>
+                            <a href="{% url 'userapp:profile' %}" class="btn btn-secondary btn-lg ml-2">
+                                <i class="fas fa-arrow-left"></i> Back to Profile
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<style>
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .custom-file {
+        position: relative;
+        display: inline-block;
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    .custom-file input[type="file"] {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid #ddd;
+        border-radius: 5px;
+        background-color: #f8f9fa;
+    }
+
+    .text-danger small {
+        font-size: 12px;
+        margin-top: 5px;
+        display: block;
+    }
+
+    .form-text {
+        font-size: 12px;
+        color: #6c757d;
+        margin-top: 5px;
+    }
+</style>
+{% endblock %}

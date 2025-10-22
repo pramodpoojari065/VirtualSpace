@@ -1,0 +1,50 @@
+{% load static %}
+{% load tz %}
+<div id="comments-list" style="padding: 1.5rem;">
+    {% for comment_obj in usercomments %}
+    {% with comment=comment_obj.comment can_delete=comment_obj.can_delete replies=comment_obj.replies %}
+    <div class="d-flex mb-3 align-items-start">
+        <div class="comment-bubble">
+            <b>{{ comment.user.username }}</b>
+            {% if can_delete %}
+            <button class="btn btn-sm btn-link text-danger p-0 ms-2 delete-comment-btn"
+                style="font-size: 0.8rem; padding: 0 0.25rem; line-height: 1;" data-comment-id="{{ comment.sno }}"
+                title="Delete Comment">Delete</button>
+            {% endif %}
+            {% timezone comment.time_zone %}
+            <span class="timestamp">{{ comment.date|date:"F j, Y H:i" }}</span>
+            {% endtimezone %}
+            <div>{{ comment.content }}</div>
+            {% for reply_obj in replies %}
+            {% with reply=reply_obj.reply reply_can_delete=reply_obj.can_delete %}
+            <div class="d-flex mt-2 ms-4 align-items-start">
+                <div class="reply-bubble">
+                    <b>{{ reply.user.username }}</b>
+                    {% if reply_can_delete %}
+                    <button class="btn btn-sm btn-link text-danger p-0 ms-2 delete-reply-btn"
+                        style="font-size: 0.8rem; padding: 0 0.25rem; line-height: 1;" data-reply-id="{{ reply.sno }}"
+                        title="Delete Reply">Delete</button>
+                    {% endif %}
+                    {% timezone reply.time_zone %}
+                    <span class="timestamp">{{ reply.date|date:"F j, Y H:i" }}</span>
+                    {% endtimezone %}
+                    <div>{{ reply.content }}</div>
+                </div>
+            </div>
+            {% endwith %}
+            {% endfor %}
+            {% if request.user.is_authenticated %}
+            <form class="reply-form mt-2 d-flex" action="{% url 'userapp:blogdetails' post.id %}" method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="postSno" value="{{ post.id }}">
+                <input type="hidden" name="parentSno" value="{{ comment.sno }}">
+                <textarea name="content" class="form-control mb-2" rows="1"
+                    placeholder="Reply to this comment"></textarea>
+                <button class="btn btn-primary btn-sm" type="submit">Reply</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+    {% endwith %}
+    {% endfor %}
+</div>

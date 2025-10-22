@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<main style="padding-top: 70px;">
+    <div class="container">
+        <h2>Top 3 Most Viewed Blogs</h2>
+        {% if top_blogs %}
+        {% for i in top_blogs %}
+        <p class="tag">
+            <a style="color: white;" href="{% url 'userapp:blogdetails' i.id  %}">{{i.post_title}}</a>
+        </p>
+        {% endfor %}
+        {% else %}
+        <p>No top blogs found.</p>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}

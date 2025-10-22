@@ -1,0 +1,341 @@
+/* Custom Django Admin Styling */
+
+/* Header Styling */
+#header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%) !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+}
+
+#header h1 {
+    color: white !important;
+    font-weight: 600 !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3) !important;
+}
+
+#header a:link, #header a:visited {
+    color: white !important;
+}
+
+/* Breadcrumbs */
+.breadcrumbs {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+    border-bottom: 2px solid #dee2e6 !important;
+    padding: 12px 16px !important;
+    font-weight: 500 !important;
+}
+
+.breadcrumbs a {
+    color: #007bff !important;
+    text-decoration: none !important;
+    transition: color 0.3s ease !important;
+}
+
+.breadcrumbs a:hover {
+    color: #0056b3 !important;
+}
+
+/* Main Content Area */
+#content {
+    background: #f8f9fa !important;
+    padding: 20px !important;
+}
+
+/* Module Headers */
+.module h2, .module caption, .inline-group h2 {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%) !important;
+    color: white !important;
+    padding: 12px 16px !important;
+    border-radius: 8px 8px 0 0 !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+}
+
+/* Module Content */
+.module {
+    background: white !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+    margin-bottom: 20px !important;
+    overflow: hidden !important;
+}
+
+/* Tables */
+#changelist table {
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+}
+
+#changelist thead th {
+    background: linear-gradient(135deg, #495057 0%, #343a40 100%) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    border: none !important;
+    padding: 12px 8px !important;
+}
+
+#changelist tbody tr:nth-child(even) {
+    background-color: #f8f9fa !important;
+}
+
+#changelist tbody tr:hover {
+    background-color: #e3f2fd !important;
+    transition: background-color 0.3s ease !important;
+}
+
+/* Buttons */
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 8px 16px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 2px 4px rgba(0,123,255,0.3) !important;
+}
+
+.button:hover, input[type=submit]:hover, input[type=button]:hover, .submit-row input:hover, a.button:hover {
+    background: linear-gradient(135deg, #0056b3 0%, #004085 100%) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 8px rgba(0,123,255,0.4) !important;
+}
+
+.button.default, input[type=submit].default, .submit-row input.default {
+    background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%) !important;
+    box-shadow: 0 2px 4px rgba(40,167,69,0.3) !important;
+}
+
+.button.default:hover, input[type=submit].default:hover, .submit-row input.default:hover {
+    background: linear-gradient(135deg, #1e7e34 0%, #155724 100%) !important;
+    box-shadow: 0 4px 8px rgba(40,167,69,0.4) !important;
+}
+
+/* Delete Button */
+.deletelink {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
+    box-shadow: 0 2px 4px rgba(220,53,69,0.3) !important;
+}
+
+.deletelink:hover {
+    background: linear-gradient(135deg, #c82333 0%, #a71e2a 100%) !important;
+    box-shadow: 0 4px 8px rgba(220,53,69,0.4) !important;
+}
+
+/* Form Fields */
+.form-row {
+    padding: 12px 16px !important;
+    border-bottom: 1px solid #e9ecef !important;
+}
+
+.form-row:last-child {
+    border-bottom: none !important;
+}
+
+.form-row label {
+    font-weight: 600 !important;
+    color: #495057 !important;
+    margin-bottom: 4px !important;
+}
+
+.form-row input, .form-row textarea, .form-row select {
+    border: 2px solid #e9ecef !important;
+    border-radius: 6px !important;
+    padding: 8px 12px !important;
+    transition: all 0.3s ease !important;
+}
+
+.form-row input:focus, .form-row textarea:focus, .form-row select:focus {
+    border-color: #007bff !important;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25) !important;
+    outline: none !important;
+}
+
+/* Submit Row */
+.submit-row {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+    padding: 16px !important;
+    border-top: 1px solid #dee2e6 !important;
+    border-radius: 0 0 8px 8px !important;
+}
+
+/* Object Tools */
+.object-tools {
+    margin: 0 0 20px 0 !important;
+}
+
+.object-tools a:link, .object-tools a:visited {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+    color: white !important;
+    border-radius: 6px !important;
+    padding: 8px 16px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 2px 4px rgba(0,123,255,0.3) !important;
+}
+
+.object-tools a:hover {
+    background: linear-gradient(135deg, #0056b3 0%, #004085 100%) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 8px rgba(0,123,255,0.4) !important;
+}
+
+/* Sidebar */
+#nav-sidebar {
+    background: white !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+    overflow: hidden !important;
+}
+
+#nav-sidebar h2 {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%) !important;
+    color: white !important;
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    font-weight: 600 !important;
+}
+
+#nav-sidebar ul {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#nav-sidebar li {
+    border-bottom: 1px solid #e9ecef !important;
+}
+
+#nav-sidebar li:last-child {
+    border-bottom: none !important;
+}
+
+#nav-sidebar a {
+    color: #495057 !important;
+    padding: 12px 16px !important;
+    display: block !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+}
+
+#nav-sidebar a:hover {
+    background: #f8f9fa !important;
+    color: #007bff !important;
+}
+
+/* Recent Actions */
+.module ul.actionlist {
+    padding: 16px !important;
+}
+
+.module ul.actionlist li {
+    padding: 8px 0 !important;
+    border-bottom: 1px solid #e9ecef !important;
+}
+
+.module ul.actionlist li:last-child {
+    border-bottom: none !important;
+}
+
+/* Messages */
+.messagelist {
+    margin: 0 0 20px 0 !important;
+}
+
+.messagelist li {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%) !important;
+    color: #155724 !important;
+    border: 1px solid #c3e6cb !important;
+    border-radius: 6px !important;
+    padding: 12px 16px !important;
+    margin-bottom: 8px !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+}
+
+.messagelist li.error {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%) !important;
+    color: #721c24 !important;
+    border-color: #f5c6cb !important;
+}
+
+.messagelist li.warning {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%) !important;
+    color: #856404 !important;
+    border-color: #ffeaa7 !important;
+}
+
+/* Pagination */
+.paginator {
+    margin: 20px 0 !important;
+    text-align: center !important;
+}
+
+.paginator a:link, .paginator a:visited {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+    color: white !important;
+    border-radius: 6px !important;
+    padding: 8px 12px !important;
+    margin: 0 4px !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 2px 4px rgba(0,123,255,0.3) !important;
+}
+
+.paginator a:hover {
+    background: linear-gradient(135deg, #0056b3 0%, #004085 100%) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 8px rgba(0,123,255,0.4) !important;
+}
+
+.paginator .this-page {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%) !important;
+    color: white !important;
+    border-radius: 6px !important;
+    padding: 8px 12px !important;
+    margin: 0 4px !important;
+    font-weight: 600 !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #header {
+        padding: 10px !important;
+    }
+    
+    #content {
+        padding: 10px !important;
+    }
+    
+    .module {
+        margin-bottom: 15px !important;
+    }
+    
+    .form-row {
+        padding: 8px 12px !important;
+    }
+    
+    .submit-row {
+        padding: 12px !important;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #16213e 0%, #0f3460 50%, #1a1a2e 100%);
+} 

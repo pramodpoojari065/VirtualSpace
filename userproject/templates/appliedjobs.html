@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-12">
+      <h2 class="mb-4">My Job Applications</h2>
+
+      {% if userjobs %}
+      {% for application in userjobs %}
+      <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">{{ application.jobtitle.job_title }} at {{ application.jobtitle.company }}</h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-8">
+              <div class="row">
+                <div class="col-md-6">
+                  <p><strong>Name:</strong> {{ application.first_name }} {{ application.last_name }}</p>
+                  <p><strong>Email:</strong> {{ application.email }}</p>
+                  <p><strong>Phone:</strong> {{ application.phone }}</p>
+                  <p><strong>Applied:</strong> {{ application.application_date|date:"F d, Y" }}</p>
+                </div>
+                <div class="col-md-6">
+                  <p><strong>Status:</strong>
+                    <span class="badge badge-{{ application.status|yesno:'success,warning,info' }}">
+                      {{ application.get_status_display|default:"Pending" }}
+                    </span>
+                  </p>
+                  <p><strong>Experience:</strong> {{ application.get_experience_years_display }}</p>
+                  <p><strong>Notice Period:</strong> {{ application.notice_period|default:"Not specified" }}</p>
+                </div>
+              </div>
+
+              <div class="mt-3">
+                <a href="{% url 'jobpostdata:application_detail' application.id %}" class="btn btn-info btn-sm">
+                  <i class="fas fa-eye"></i> View Details
+                </a>
+                <a href="{% url 'jobpostdata:download_application_pdf' application.id %}"
+                  class="btn btn-success btn-sm download-pdf-btn" data-application-id="{{ application.id }}">
+                  <i class="fas fa-download"></i> Download PDF
+                </a>
+                <a href="{% url 'jobpostdata:download_application_pdf' application.id %}"
+                  class="btn btn-outline-success btn-sm" download="job_application_{{ application.id }}.pdf">
+                  <i class="fas fa-file-pdf"></i> Direct Download
+                </a>
+              </div>
+            </div>
+            <div class="col-md-4">
+              {% if application.resume %}
+              <div class="text-center">
+                <p><strong>Resume:</strong></p>
+                <a href="{{ application.resume.url }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                  <i class="fas fa-file"></i> View Resume
+                </a>
+              </div>
+              {% else %}
+              <p class="text-muted">No resume uploaded</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      {% else %}
+      <div class="alert alert-info">
+        <h5>No applications found</h5>
+        <p>You haven't applied for any jobs yet. <a href="{% url 'jobpostdata:jobdetails' %}">Browse available jobs</a>
+        </p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<style>
+  .card {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+  }
+
+  .card-header {
+    border-radius: 8px 8px 0 0 !important;
+  }
+
+  .badge {
+    font-size: 0.8em;
+  }
+
+  .btn-sm {
+    margin-right: 5px;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Handle PDF download buttons
+    const downloadButtons = document.querySelectorAll('.download-pdf-btn');
+
+    downloadButtons.forEach(button => {
+      button.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        const applicationId = this.getAttribute('data-application-id');
+        const downloadUrl = this.getAttribute('href');
+
+        // Show loading state
+        const originalText = this.innerHTML;
+        this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading...';
+        this.disabled = true;
+
+        // Method 1: Try fetch with blob
+        fetch(downloadUrl)
+          .then(response => {
+            if (response.ok) {
+              return response.blob();
+            }
+            throw new Error('Network response was not ok');
+          })
+          .then(blob => {
+            // Create download link
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = `job_application_${applicationId}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+
+            // Restore button state
+            this.innerHTML = originalText;
+            this.disabled = false;
+          })
+          .catch(error => {
+            console.error('Download failed:', error);
+
+            // Method 2: Fallback to iframe
+            const iframe = document.createElement('iframe');
+            iframe.style.display = 'none';
+            iframe.src = downloadUrl;
+            document.body.appendChild(iframe);
+
+            setTimeout(() => {
+              document.body.removeChild(iframe);
+              this.innerHTML = originalText;
+              this.disabled = false;
+            }, 2000);
+          });
+      });
+    });
+  });
+</script>
+{% endblock %}

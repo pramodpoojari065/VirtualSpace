@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Job Application PDF</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .section-table {
+            width: 80%;
+            margin: 0 auto 25px auto;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 10px 12px;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f0f0f0;
+            text-align: right;
+            width: 35%;
+            font-weight: bold;
+        }
+
+        .section-title-row td {
+            background: #e0e0e0;
+            font-weight: bold;
+            text-align: left;
+            font-size: 16px;
+            padding: 12px 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .spacer {
+            height: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Job Application Details</h2>
+
+    <table class="section-table">
+        <tr class="section-title-row">
+            <td colspan="2">Job Information</td>
+        </tr>
+        <tr>
+            <th>Job Title</th>
+            <td>{{ application.jobtitle.job_title }}</td>
+        </tr>
+        <tr>
+            <th>Company</th>
+            <td>{{ application.jobtitle.company }}</td>
+        </tr>
+    </table>
+    <div class="spacer"></div>
+
+    <table class="section-table">
+        <tr class="section-title-row">
+            <td colspan="2">Personal Information</td>
+        </tr>
+        <tr>
+            <th>First Name</th>
+            <td>{{ application.first_name }}</td>
+        </tr>
+        <tr>
+            <th>Last Name</th>
+            <td>{{ application.last_name }}</td>
+        </tr>
+        <tr>
+            <th>Email</th>
+            <td>{{ application.email }}</td>
+        </tr>
+        <tr>
+            <th>Phone</th>
+            <td>{{ application.phone }}</td>
+        </tr>
+        <tr>
+            <th>Date of Birth</th>
+            <td>{{ application.date_of_birth }}</td>
+        </tr>
+        <tr>
+            <th>Address</th>
+            <td>{{ application.address }}</td>
+        </tr>
+        <tr>
+            <th>City</th>
+            <td>{{ application.city }}</td>
+        </tr>
+        <tr>
+            <th>State</th>
+            <td>{{ application.state }}</td>
+        </tr>
+        <tr>
+            <th>Country</th>
+            <td>{{ application.country }}</td>
+        </tr>
+        <tr>
+            <th>Pincode</th>
+            <td>{{ application.pincode }}</td>
+        </tr>
+    </table>
+    <div class="spacer"></div>
+
+    <table class="section-table">
+        <tr class="section-title-row">
+            <td colspan="2">Professional Information</td>
+        </tr>
+        <tr>
+            <th>Current Company</th>
+            <td>{{ application.current_company }}</td>
+        </tr>
+        <tr>
+            <th>Current Position</th>
+            <td>{{ application.current_position }}</td>
+        </tr>
+        <tr>
+            <th>Experience (Years)</th>
+            <td>{{ application.experience_years }}</td>
+        </tr>
+
+        <tr>
+            <th>Notice Period</th>
+            <td>{{ application.notice_period }}</td>
+        </tr>
+    </table>
+    <div class="spacer"></div>
+
+    <table class="section-table">
+        <tr class="section-title-row">
+            <td colspan="2">Education</td>
+        </tr>
+        <tr>
+            <th>Masters Degree</th>
+            <td>{{ application.masters_degree }}</td>
+        </tr>
+        <tr>
+            <th>Masters College</th>
+            <td>{{ application.masters_college }}</td>
+        </tr>
+        <tr>
+            <th>Masters Percentage</th>
+            <td>{{ application.masters_percentage }}</td>
+        </tr>
+        <tr>
+            <th>Bachelors Degree</th>
+            <td>{{ application.bachelors_degree }}</td>
+        </tr>
+        <tr>
+            <th>Bachelors College</th>
+            <td>{{ application.bachelors_college }}</td>
+        </tr>
+        <tr>
+            <th>Bachelors Percentage</th>
+            <td>{{ application.bachelors_percentage }}</td>
+        </tr>
+        <tr>
+            <th>PUC Stream</th>
+            <td>{{ application.puc_stream }}</td>
+        </tr>
+        <tr>
+            <th>PUC College</th>
+            <td>{{ application.puc_college }}</td>
+        </tr>
+        <tr>
+            <th>PUC Percentage</th>
+            <td>{{ application.puc_percentage }}</td>
+        </tr>
+        <tr>
+            <th>SSLC Board</th>
+            <td>{{ application.sslc_board }}</td>
+        </tr>
+        <tr>
+            <th>SSLC School</th>
+            <td>{{ application.sslc_school }}</td>
+        </tr>
+        <tr>
+            <th>SSLC Percentage</th>
+            <td>{{ application.sslc_percentage }}</td>
+        </tr>
+    </table>
+    <div class="spacer"></div>
+
+    <table class="section-table">
+        <tr class="section-title-row">
+            <td colspan="2">Skills & Documents</td>
+        </tr>
+        <tr>
+            <th>Skills</th>
+            <td>{{ application.skills }}</td>
+        </tr>
+        <tr>
+            <th>Certifications</th>
+            <td>{{ application.certifications }}</td>
+        </tr>
+        <tr>
+            <th>Languages Known</th>
+            <td>{{ application.languages_known }}</td>
+        </tr>
+    </table>
+    <div class="spacer"></div>
+
+    <table class="section-table">
+        <tr class="section-title-row">
+            <td colspan="2">Application Info</td>
+        </tr>
+        <tr>
+            <th>Application Date</th>
+            <td>{{ application.application_date }}</td>
+        </tr>
+        <tr>
+            <th>Status</th>
+            <td>{{ application.status }}</td>
+        </tr>
+    </table>
+</body>
+
+</html>

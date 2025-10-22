@@ -1,0 +1,17 @@
+{% for message in messages %}
+<div class="message {% if message.sender == user %}sent{% else %}received{% endif %}" style="margin-bottom: 10px;">
+    <div class="message-content {% if message.sender == user %}text-right{% endif %}">
+        <div class="message-bubble {% if message.sender == user %}bg-primary text-white{% else %}bg-light{% endif %}"
+            style="display: inline-block; padding: 8px 12px; border-radius: 15px; max-width: 70%; word-wrap: break-word;">
+            {{ message.content }}
+        </div>
+        <div class="message-time" style="font-size: 0.8em; color: #666; margin-top: 2px;">
+            {{ message.timestamp|date:"M d, H:i" }}
+        </div>
+    </div>
+</div>
+{% empty %}
+<div class="text-center text-muted">
+    <p>No messages yet. Start the conversation!</p>
+</div>
+{% endfor %}

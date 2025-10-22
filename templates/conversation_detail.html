@@ -1,0 +1,789 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    /* Professional Conversation Detail Page Styling */
+    /* Complete Navbar Styling - Same as other pages */
+    .navbar {
+        height: 90px;
+        background-color: #343a40 !important;
+        position: relative;
+        z-index: 1030 !important;
+    }
+
+    .nav-link {
+        color: white !important;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        height: 100%;
+    }
+
+    .navbar-brand {
+        color: white !important;
+        font-size: 24px;
+        margin-left: 16px !important;
+    }
+
+    .circular-image {
+        border-radius: 50%;
+        overflow: hidden;
+        height: 60px;
+        width: 60px;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        height: 100%;
+    }
+
+    .navbar-nav {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding-right: 40px;
+        gap: 0.7rem;
+        align-items: center;
+        flex-wrap: nowrap;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        justify-content: flex-start !important;
+    }
+
+    .navbar-item {
+        margin-right: 30px;
+        margin-block-start: auto;
+    }
+
+    .ml-auto {
+        margin-left: auto;
+    }
+
+    /* Navigation Search Bar Styling */
+    .navbar .nav-item form {
+        margin: 0;
+        padding: 0;
+    }
+
+    .navbar .search-nav-item .search-input {
+        height: 38px;
+        border: 2px solid #495057;
+        background-color: #343a40;
+        color: #ffffff !important;
+        border-radius: 6px;
+    }
+
+    .navbar .search-nav-item .search-input::placeholder {
+        color: #adb5bd;
+    }
+
+    .navbar .search-nav-item .search-input:hover {
+        border-color: #6c757d;
+        background-color: #495057;
+    }
+
+    .navbar .search-nav-item .search-input:focus {
+        border-color: #007bff;
+        background-color: #495057;
+        color: #ffffff !important;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+
+    .navbar .search-nav-item .search-input+button {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        border: none;
+        color: white;
+    }
+
+    .navbar .search-nav-item .search-input+button:hover {
+        background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+    }
+
+    /* Ensure white text in navigation search bar */
+    .navbar input[name="searched"] {
+        color: #ffffff !important;
+    }
+
+    .navbar input[name="searched"]::placeholder {
+        color: #fff !important;
+    }
+
+    /* Navbar alignment and spacing */
+    .navbar-nav {
+        gap: 0.7rem;
+        align-items: center;
+        flex-wrap: nowrap;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        justify-content: flex-start !important;
+    }
+
+    .navbar .nav-item {
+        margin: 0 0.25rem;
+    }
+
+    .navbar .nav-link {
+        padding: 0.18rem 0.7rem;
+        white-space: nowrap;
+        font-size: 1.9rem;
+        font-weight: 800;
+        transition: color 0.3s ease, border-color 0.3s ease;
+        border: 1px solid transparent;
+        border-radius: 4px;
+    }
+
+    .navbar .nav-link:hover {
+        color: #007bff !important;
+        border-color: #007bff;
+    }
+
+    .navbar .nav-link[href*="logout"]:hover {
+        color: #dc3545 !important;
+        border-color: #dc3545;
+    }
+
+    /* Active page styling */
+    .navbar .nav-link.active {
+        border-color: #007bff;
+        background-color: rgba(0, 123, 255, 0.1);
+    }
+
+    /* Profile image link special styling */
+    .navbar .nav-link:has(.circular-image) {
+        border: none;
+        padding: 0.1rem;
+    }
+
+    .navbar .nav-link:has(.circular-image):hover {
+        border: none;
+        background-color: transparent;
+    }
+
+    .navbar-brand {
+        margin-right: 1.2rem;
+        font-weight: bold;
+        font-size: 2.5rem;
+    }
+
+    /* User image styling */
+    .circular-image {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        object-fit: cover;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        border: 2px solid transparent;
+    }
+
+    .nav-link:hover .circular-image {
+        transform: scale(1.1);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        border-color: #007bff;
+    }
+
+    /* Search bar spacing */
+    .navbar .nav-item form {
+        margin: 0 0.2rem;
+    }
+
+    .navbar .nav-item form input {
+        width: 180px !important;
+        font-size: 1.1rem;
+    }
+
+    /* Enhanced Search Bar Autocomplete Styles */
+    .autocomplete-container {
+        position: relative;
+    }
+
+    .autocomplete-suggestions {
+        animation: slideDown 0.2s ease-out;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .suggestion-item:hover {
+        background-color: #f8f9fa !important;
+        transform: translateX(2px);
+    }
+
+    .suggestion-item.selected {
+        background-color: #007bff !important;
+        color: white !important;
+    }
+
+    /* Message-specific autocomplete styles */
+    .autocomplete-suggestions[style*="border: 2px solid #28a745"] .suggestion-item:hover {
+        background-color: #e8f5e8 !important;
+        transform: translateX(2px);
+    }
+
+    .autocomplete-suggestions[style*="border: 2px solid #28a745"] .suggestion-item.selected {
+        background-color: #28a745 !important;
+        color: white !important;
+    }
+
+    /* Enhanced Search Bar Styling */
+    .search-input {
+        transition: all 0.3s ease;
+        border: 2px solid #e9ecef;
+        border-radius: 6px;
+        font-size: 14px;
+        background-color: #f8f9fa;
+    }
+
+    .search-input:hover {
+        border-color: #adb5bd;
+        background-color: #ffffff;
+    }
+
+    .search-input:focus {
+        outline: none;
+        border-color: #007bff;
+        background-color: #ffffff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15);
+        transform: translateY(-1px);
+    }
+
+    /* Search button styling */
+    .search-input+button {
+        transition: all 0.3s ease;
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        border: none;
+        font-size: 14px;
+    }
+
+    .search-input+button:hover {
+        background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+    }
+
+    /* Search bar specific enhancements */
+    input[name="searched"] {
+        transition: all 0.3s ease;
+        border: 2px solid #e9ecef;
+        border-radius: 6px;
+        font-size: 14px;
+        background-color: #f8f9fa;
+    }
+
+    input[name="searched"]:hover {
+        border-color: #adb5bd;
+        background-color: #ffffff;
+    }
+
+    input[name="searched"]:focus {
+        outline: none;
+        border-color: #007bff;
+        background-color: #ffffff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15);
+        transform: translateY(-1px);
+    }
+
+    /* Message input enhancements */
+    textarea[name="message_content"],
+    #messageContent {
+        transition: all 0.3s ease;
+        border: 2px solid #e9ecef;
+        border-radius: 6px;
+        font-size: 14px;
+        background-color: #f8f9fa;
+        resize: vertical;
+    }
+
+    textarea[name="message_content"]:hover,
+    #messageContent:hover {
+        border-color: #adb5bd;
+        background-color: #ffffff;
+    }
+
+    textarea[name="message_content"]:focus,
+    #messageContent:focus {
+        outline: none;
+        border-color: #007bff;
+        background-color: #ffffff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15);
+        transform: translateY(-1px);
+    }
+
+    /* User search input enhancements */
+    input[name="search"] {
+        transition: all 0.3s ease;
+        border: 2px solid #e9ecef;
+        border-radius: 6px;
+        font-size: 14px;
+        background-color: #f8f9fa;
+    }
+
+    input[name="search"]:hover {
+        border-color: #adb5bd;
+        background-color: #ffffff;
+    }
+
+    input[name="search"]:focus {
+        outline: none;
+        border-color: #007bff;
+        background-color: #ffffff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15);
+        transform: translateY(-1px);
+    }
+
+    /* Custom scrollbar for suggestion box */
+    .autocomplete-suggestions::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .autocomplete-suggestions::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 3px;
+    }
+
+    .autocomplete-suggestions::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 3px;
+    }
+
+    .autocomplete-suggestions::-webkit-scrollbar-thumb:hover {
+        background: #a8a8a8;
+    }
+
+    /* Navbar container alignment */
+    .navbar .container {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        height: 100% !important;
+    }
+
+    .navbar-collapse {
+        flex-grow: 1 !important;
+        display: flex !important;
+        justify-content: flex-end !important;
+    }
+
+    /* Hide search bars on index page */
+    .hide-search-on-index .navbar .nav-item form {
+        display: none !important;
+    }
+
+    /* Hide search bar on index page only - target specific search nav items */
+    body.hide-search-on-index .navbar .search-nav-item {
+        display: none !important;
+    }
+
+    /* Alternative approach - hide the entire nav-item containing search */
+    body.hide-search-on-index .navbar .nav-item:has(form) {
+        display: none !important;
+    }
+
+    /* Page content background - only affects the main content area */
+    .conversation-page-content {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 25%, #dee2e6 50%, #e9ecef 75%, #f8f9fa 100%);
+        min-height: calc(100vh - 90px);
+        /* Subtract navbar height */
+        position: relative;
+        margin-top: 0;
+        padding-top: 2rem;
+    }
+
+    .conversation-page-content::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background:
+            radial-gradient(circle at 20% 50%, rgba(52, 152, 219, 0.03) 0%, transparent 50%),
+            radial-gradient(circle at 80% 50%, rgba(46, 204, 113, 0.03) 0%, transparent 50%),
+            linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.05) 75%);
+        background-size: 100% 100%, 100% 100%, 60px 60px;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .container {
+        padding: 2rem 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 16px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        position: relative;
+        z-index: 1;
+    }
+
+    .card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(73, 80, 87, 0.02), rgba(108, 117, 125, 0.02));
+        pointer-events: none;
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, #495057 0%, #6c757d 50%, #495057 100%);
+        color: white;
+        padding: 1.5rem 2rem;
+        border: none;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+        0% {
+            left: -100%;
+        }
+
+        100% {
+            left: 100%;
+        }
+    }
+
+    .card-header h4 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        position: relative;
+        z-index: 2;
+    }
+
+    .btn-secondary {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 2;
+    }
+
+    .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: rgba(255, 255, 255, 0.5);
+        transform: translateY(-1px);
+    }
+
+    .card-body {
+        padding: 2rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    #messages-container {
+        height: 500px !important;
+        overflow-y: auto;
+        border: 1px solid rgba(0, 0, 0, 0.08) !important;
+        border-radius: 12px;
+        padding: 1.5rem !important;
+        margin-bottom: 2rem !important;
+        background: linear-gradient(135deg, rgba(248, 249, 250, 0.6), rgba(233, 236, 239, 0.4));
+        backdrop-filter: blur(10px);
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    #messages-container::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    #messages-container::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 4px;
+    }
+
+    #messages-container::-webkit-scrollbar-thumb {
+        background: rgba(73, 80, 87, 0.3);
+        border-radius: 4px;
+    }
+
+    #messages-container::-webkit-scrollbar-thumb:hover {
+        background: rgba(73, 80, 87, 0.5);
+    }
+
+    .message {
+        margin-bottom: 1.5rem !important;
+        animation: fadeInUp 0.5s ease-out;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .message.sent .message-content {
+        text-align: right;
+    }
+
+    .message.received .message-content {
+        text-align: left;
+    }
+
+    .message-bubble {
+        display: inline-block;
+        padding: 1rem 1.5rem !important;
+        border-radius: 20px !important;
+        max-width: 70%;
+        word-wrap: break-word;
+        position: relative;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .message.sent .message-bubble {
+        background: linear-gradient(135deg, #007bff, #0056b3) !important;
+        color: white !important;
+        border-bottom-right-radius: 5px !important;
+    }
+
+    .message.received .message-bubble {
+        background: rgba(255, 255, 255, 0.95) !important;
+        color: #333 !important;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-bottom-left-radius: 5px !important;
+    }
+
+    .message-bubble:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .message-time {
+        font-size: 0.85rem !important;
+        color: #777 !important;
+        margin-top: 0.5rem !important;
+        font-weight: 500;
+    }
+
+    .message.sent .message-time {
+        color: rgba(255, 255, 255, 0.8) !important;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 1rem 1.2rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+    }
+
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15);
+        transform: translateY(-1px);
+        background: white;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #007bff, #0056b3);
+        border: none;
+        border-radius: 12px;
+        padding: 0.8rem 2rem;
+        font-weight: 600;
+        font-size: 1rem;
+        box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 123, 255, 0.4);
+        background: linear-gradient(135deg, #0056b3, #007bff);
+    }
+
+    .text-muted {
+        color: #6c757d !important;
+        font-style: italic;
+        font-size: 1.1rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .container {
+            padding: 1rem;
+        }
+
+        .card-header {
+            padding: 1rem 1.5rem;
+        }
+
+        .card-header h4 {
+            font-size: 1.5rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        #messages-container {
+            height: 400px !important;
+            padding: 1rem !important;
+        }
+
+        .message-bubble {
+            max-width: 85%;
+            padding: 0.8rem 1.2rem !important;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .card-header h4 {
+            font-size: 1.3rem;
+        }
+
+        .message-bubble {
+            max-width: 90%;
+            padding: 0.7rem 1rem !important;
+        }
+
+        .btn-primary {
+            padding: 0.7rem 1.5rem;
+            font-size: 0.9rem;
+        }
+    }
+
+    /* Loading animation */
+    .loading {
+        opacity: 0.7;
+        pointer-events: none;
+    }
+
+    .loading::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 20px;
+        height: 20px;
+        margin: -10px 0 0 -10px;
+        border: 2px solid #007bff;
+        border-top: 2px solid transparent;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+</style>
+
+<div class="conversation-page-content">
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Conversation with {{ other_user.username }}</h4>
+                        <a href="{% url 'userapp:conversations' %}" class="btn btn-secondary btn-sm">Back to
+                            Conversations</a>
+                    </div>
+                    <div class="card-body">
+                        <div id="messages-container"
+                            style="height: 400px; overflow-y: auto; border: 1px solid #ddd; padding: 15px; margin-bottom: 15px;">
+                            {% for message in messages %}
+                            <div class="message {% if message.sender == user %}sent{% else %}received{% endif %}"
+                                style="margin-bottom: 15px;">
+                                <div class="message-content {% if message.sender == user %}text-right{% endif %}">
+                                    <div class="message-bubble {% if message.sender == user %}bg-primary text-white{% else %}bg-light{% endif %}"
+                                        style="display: inline-block; padding: 10px 15px; border-radius: 18px; max-width: 70%; word-wrap: break-word;">
+                                        {{ message.content }}
+                                    </div>
+                                    <div class="message-time" style="font-size: 0.8em; color: #666; margin-top: 5px;">
+                                        {{ message.timestamp|date:"M d, H:i" }}
+                                    </div>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <div class="text-center text-muted">
+                                <p>No messages yet. Start the conversation!</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <form method="post" id="message-form">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <textarea class="form-control" name="message_content" id="message-content" rows="3"
+                                    placeholder="Type your message..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        // Scroll to bottom of messages
+        $('#messages-container').scrollTop($('#messages-container')[0].scrollHeight);
+
+        // Auto-refresh messages every 10 seconds
+        setInterval(function () {
+            location.reload();
+        }, 10000);
+    });
+</script>
+{% endblock %}

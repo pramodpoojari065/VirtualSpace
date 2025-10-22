@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v2.1.6/css/unicons.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+    integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link
+    href="https://fonts.googleapis.com/css?family=Material+Icons|Material+Icons+Outlined|Material+Icons+Two+Tone|Material+Icons+Round|Material+Icons+Sharp"
+    rel="stylesheet" />
+
+  <title>Document</title>
+  <style>
+    /* Compact Modern Footer Styling */
+    .modern-footer {
+      position: relative;
+      background: linear-gradient(135deg, #1a252f 0%, #2c3e50 25%, #34495e 50%, #2c3e50 75%, #1a252f 100%);
+      color: #ecf0f1;
+      margin-top: 3rem;
+      padding: 2rem 0 1rem;
+      border-radius: 2rem 2rem 0 0;
+      overflow: hidden;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.15);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 20%, rgba(52, 152, 219, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(46, 204, 113, 0.1) 0%, transparent 50%);
+      animation: footerFloat 15s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes footerFloat {
+
+      0%,
+      100% {
+        transform: translateY(0px) scale(1) rotate(0deg);
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: translateY(-10px) scale(1.05) rotate(180deg);
+        opacity: 1;
+      }
+    }
+
+    .footer-pattern {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        radial-gradient(circle at 25% 25%, rgba(52, 152, 219, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(46, 204, 113, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(155, 89, 182, 0.05) 0%, transparent 50%);
+      animation: footerFloat 20s ease-in-out infinite reverse;
+      pointer-events: none;
+    }
+
+    .footer-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(45deg, rgba(52, 152, 219, 0.2), rgba(46, 204, 113, 0.2));
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      filter: blur(40px);
+      animation: glowPulse 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes glowPulse {
+
+      0%,
+      100% {
+        opacity: 0.3;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      50% {
+        opacity: 0.6;
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+    }
+
+    .footer-section {
+      margin-bottom: 1rem;
+      padding: 0.8rem;
+      border-radius: 0.8rem;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .footer-section:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(52, 152, 219, 0.3);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .footer-title {
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .footer-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #3498db, #2ecc71, #9b59b6, #e74c3c);
+      animation: expandWidth 3s ease-out 1s forwards;
+      border-radius: 2px;
+      box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+    }
+
+    @keyframes expandWidth {
+      to {
+        width: 80px;
+      }
+    }
+
+    .footer-title i {
+      color: #3498db;
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(46, 204, 113, 0.2));
+      padding: 0.5rem;
+      border-radius: 50%;
+      transition: all 0.4s ease;
+      box-shadow: 0 3px 10px rgba(52, 152, 219, 0.3);
+      border: 1px solid rgba(52, 152, 219, 0.3);
+    }
+
+    .footer-title:hover i {
+      background: linear-gradient(135deg, rgba(46, 204, 113, 0.3), rgba(52, 152, 219, 0.3));
+      transform: scale(1.1) rotate(10deg);
+      box-shadow: 0 5px 20px rgba(46, 204, 113, 0.4);
+      border-color: rgba(46, 204, 113, 0.5);
+    }
+
+    .footer-description {
+      color: #bdc3c7;
+      line-height: 1.5;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-link {
+      color: #bdc3c7;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.4s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.6rem;
+      position: relative;
+      border-radius: 0.4rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+    }
+
+    .footer-link::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #3498db, #2ecc71);
+      transition: width 0.3s ease;
+      border-radius: 1px;
+      box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+    }
+
+    .footer-link:hover {
+      color: #ffffff;
+      transform: translateX(5px);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(52, 152, 219, 0.3);
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+    }
+
+    .footer-link:hover::before {
+      width: 100%;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      border-radius: 50%;
+      color: #ffffff;
+      text-decoration: none;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .social-link:hover {
+      background: linear-gradient(135deg, rgba(52, 152, 219, 0.3), rgba(46, 204, 113, 0.3));
+      transform: translateY(-3px) scale(1.1);
+      box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+      border-color: rgba(52, 152, 219, 0.5);
+    }
+
+    .social-link i {
+      font-size: 1.1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .social-link:hover i {
+      transform: scale(1.2);
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      color: #bdc3c7;
+      font-size: 0.95rem;
+      padding: 0.5rem;
+      border-radius: 0.6rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .contact-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(52, 152, 219, 0.3);
+      transform: translateX(5px);
+    }
+
+    .contact-item i {
+      color: #3498db;
+      font-size: 1rem;
+      width: 20px;
+      text-align: center;
+      margin-top: 0.1rem;
+      background: rgba(52, 152, 219, 0.1);
+      padding: 0.3rem;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .contact-item:hover i {
+      background: rgba(52, 152, 219, 0.2);
+      transform: scale(1.1);
+    }
+
+    .contact-link {
+      color: #bdc3c7;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .contact-link:hover {
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    .address-item {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .address-text {
+      color: #bdc3c7;
+      line-height: 1.4;
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .footer-divider {
+      height: 1px;
+      background: linear-gradient(90deg,
+          transparent,
+          rgba(52, 152, 219, 0.3),
+          rgba(46, 204, 113, 0.3),
+          rgba(52, 152, 219, 0.3),
+          transparent);
+      margin: 1.5rem 0 1rem;
+      border-radius: 1px;
+      box-shadow: 0 0 8px rgba(52, 152, 219, 0.2);
+    }
+
+    .footer-bottom {
+      padding-top: 1rem;
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 0.8rem;
+      padding: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .copyright,
+    .made-with {
+      color: #95a5a6;
+      font-size: 0.9rem;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .made-with {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+
+    .made-with i {
+      color: #e74c3c;
+      animation: heartbeat 2s ease-in-out infinite;
+      font-size: 1rem;
+    }
+
+    @keyframes heartbeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+        color: #e74c3c;
+      }
+
+      50% {
+        transform: scale(1.2);
+        color: #ff6b6b;
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .modern-footer {
+        padding: 2rem 0 1rem;
+        border-radius: 1.5rem 1.5rem 0 0;
+      }
+
+      .footer-section {
+        margin-bottom: 1rem;
+        padding: 0.6rem;
+      }
+
+      .footer-title {
+        font-size: 1.1rem;
+      }
+
+      .social-links {
+        justify-content: center;
+        gap: 0.8rem;
+      }
+
+      .social-link {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .modern-footer {
+        padding: 1.5rem 0 1rem;
+        border-radius: 1rem 1rem 0 0;
+      }
+
+      .footer-title {
+        font-size: 1.1rem;
+      }
+
+      .footer-description,
+      .footer-link,
+      .contact-item {
+        font-size: 0.9rem;
+      }
+
+      .footer-bottom .row {
+        text-align: center;
+      }
+
+      .made-with {
+        justify-content: center;
+        margin-top: 0.5rem;
+      }
+
+      .contact-info {
+        gap: 0.6rem;
+      }
+
+      .contact-item {
+        padding: 0.4rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .modern-footer {
+        padding: 1.2rem 0 0.8rem;
+        border-radius: 0.8rem 0.8rem 0 0;
+      }
+
+      .footer-title {
+        font-size: 1rem;
+      }
+
+      .footer-description,
+      .footer-link,
+      .contact-item {
+        font-size: 0.85rem;
+      }
+
+      .social-links {
+        gap: 0.6rem;
+      }
+
+      .social-link {
+        width: 35px;
+        height: 35px;
+      }
+
+      .social-link i {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container container-fluid">
+
+      <div class="links">
+        <a href="../index.html">Home</a>
+        <a href="blog.html">VirtualSpace</a>
+        <a href="author.html">Author</a>
+      </div>
+      <div class="action-btn">
+        <a href="login.html"><button class="btn btn-scoundary">Login</button></a>
+        <a href="signup.html">
+          <button class="btn btn-primary">Sign Up</button></a>
+        <i class="uil uil-align-center-alt menu" onclick="menu()"></i>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="layout">
+        <!-- left layout -->
+        <div class="left">
+          <div class="page-top">
+            <div class="top flex">
+              <div class="page-name">
+                <a href="#" class="learn">
+                  <span class="material-icons"> keyboard_return </span> Go
+                  back
+                </a>
+                <h1>Blog</h1>
+              </div>
+            </div>
+          </div>
+
+          <center>
+            <div class="typo">
+              <h1 class="title blog-title">
+                A blog title and other stuffs will add here, also we can
+                incluse.
+              </h1>
+              <div class="timeline">
+                <div class="track">
+                  <i class="uil uil-clock"></i>
+                  <p class="time">June 10, 2023</p>
+                </div>
+                <div class="track">
+                  <i class="uil uil-users-alt"></i>
+                  <p class="view-count">2500+ views</p>
+                </div>
+                <div class="track">
+                  <form action="" method="POST">
+                    <button type="submit" class="btn btn-info">
+                      <i class="uil uil-bookmark-full"></i>
+                      <p class="bookmark">Bookmark</p>
+                      <!-- REMOVE BOOKMARK
+                          <i class="fa-solid fa-bookmark"></i> -->
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </center>
+          <section class="mt">
+            <div class="container">
+              <!-- blog post -->
+              <div class="blog-post">
+                <div class="post-img blog-img">
+                  <img src="../images/post.png" alt="" />
+                </div>
+                <div class="blog-post-content">
+                  <p>
+                    If you have invested time, energy and money on creating a
+                    website for your business, you know very well that
+                    nowadays virtually every company must have an online
+                    presence. However, having a great website in place is not
+                    a final goal that you can afford to tick and archive. A
+                    website is never something static, and this is why you
+                    should always keep up with change and continuously improve
+                    it. It would help if you thought of your website as a
+                    salesman who represents your company every day and keeps
+                    an eye on what is happening in the field. Competitors will
+                    adopt new strategies, as the needs of your existing and
+                    potential customers evolve. Therefore, there are many good
+                    reasons why you should invest periodically in re-adapting
+                    your website’s content and functionality.
+                  </p>
+                  <br /><br />
+                  <p>
+                    If you have invested time, energy and money on creating a
+                    website for your business, you know very well that
+                    nowadays virtually every company must have an online
+                    presence. However, having a great website in place is not
+                    a final goal that you can afford to tick and archive. A
+                    website is never something static, and this is why you
+                    should always keep up with change and continuously improve
+                    it. It would help if you thought of your website as a
+                    salesman who represents your company every day and keeps
+                    an eye on what is happening in the field. Competitors will
+                    adopt new strategies, as the needs of your existing and
+                    potential customers evolve. Therefore, there are many good
+                    reasons why you should invest periodically in re-adapting
+                    your website’s content and functionality.
+                  </p>
+                  <br /><br />
+                  <p>
+                    If you have invested time, energy and money on creating a
+                    website for your business, you know very well that
+                    nowadays virtually every company must have an online
+                    presence. However, having a great website in place is not
+                    a final goal that you can afford to tick and archive. A
+                    website is never something static, and this is why you
+                    should always keep up with change and continuously improve
+                    it. It would help if you thought of your website as a
+                    salesman who represents your company every day and keeps
+                    an eye on what is happening in the field. Competitors will
+                    adopt new strategies, as the needs of your existing and
+                    potential customers evolve. Therefore, there are many good
+                    reasons why you should invest periodically in re-adapting
+                    your website’s content and functionality.
+                  </p>
+                  <div class="blog-tags">
+                    <div class="tag">Tag content</div>
+                    <div class="tag">Tag content</div>
+                    <div class="tag">Tag content</div>
+                    <div class="tag">Tag content</div>
+                    <div class="tag">Tag content</div>
+                    <div class="tag">Tag content</div>
+                    <div class="tag">Tag content</div>
+                    <div class="tag">Tag content</div>
+                    <div class="tag">Tag content</div>
+                    <div class="tag">Tag content</div>
+                    <div class="tag">Tag content</div>
+                  </div>
+                  <div class="social-share">
+                    <div class="reactions">
+                      <div class="likes">
+                        <i class="uil uil-heart"></i> <span>200</span>
+                      </div>
+                      <div class="total-comments">
+                        <i class="uil uil-comment-alt"></i>
+                        <span>10</span>
+                      </div>
+                    </div>
+                    <div class="share">
+                      <div class="social">
+                        <a href="#">
+                          <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#">
+                          <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#">
+                          <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a href="#">
+                          <i class="fa-brands fa-twitter"></i>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- comments -->
+                  <div class="user-comment">
+                    <div class="author">
+                      <div class="profile-pic">
+                        <img src="../images/author.svg" alt="" />
+                      </div>
+                      <div class="details">
+                        <p>Author name</p>
+                        <small>June 20, 2023</small>
+                      </div>
+                    </div>
+                    <div class="comment-sec-main">
+                      <div class="comment-sec">
+                        <div class="comment">
+                          <p>
+                            Lorem ipsum dolor sit amet consectetur adipisicing
+                            elit. Tempora magnam minima harum, dignissimos
+                            ipsa vero sequi ipsam, distinctio quisquam quo
+                            cupiditate sed recusandae expedita quod iste
+                            maiores rerum. Eaque, dignissimos.
+                          </p>
+                        </div>
+                        <div class="reply">
+                          <button onclick="toggleDiv(this)">Reply</button>
+                        </div>
+                        <div class="comment-box" id="comment-reply-box">
+                          <h3>Reply to post</h3>
+                          <p>
+                            Your email address will not be published. Required fields
+                            are marked<span>*</span>
+                          </p>
+                          <form method="POST">
+                            <textarea name="content" cols="40" rows="10" placeholder="Type your comment...." required
+                              id="id_content">
+      </textarea>
+                            <div class="grid-3">
+                              <input type="text" name="name" maxlength="200" placeholder="Name" required id="id_name">
+                              <input type="text" name="email" maxlength="200" placeholder="Email" required
+                                id="id_email">
+                              <input type="text" name="website" maxlength="200" placeholder="Website" id="id_website">
+                            </div>
+
+                            <button class="btn btn-primary rounded">
+                              Post Reply
+                            </button>
+                          </form>
+                        </div>
+
+                      </div>
+
+                      <div class="public-reply">
+                        <div class="author">
+                          <div class="profile-pic">
+                            <img src="../images/author.svg" alt="" />
+                          </div>
+                          <div class="details">
+                            <p>Author name</p>
+                            <small>June 20, 2022</small>
+                          </div>
+                        </div>
+                        <div class="comment">
+                          <p>
+                            Lorem ipsum dolor sit amet consectetur adipisicing
+                            elit. Tempora magnam minima harum, dignissimos
+                          </p>
+                        </div>
+                      </div>
+
+
+
+                    </div>
+                  </div>
+                  <!-- user comment -->
+                  <div class="user-comment">
+                    <div class="author">
+                      <div class="profile-pic">
+                        <img src="../images/author.svg" alt="" />
+                      </div>
+                      <div class="details">
+                        <p>Author name</p>
+                        <small>June 20, 2022</small>
+                      </div>
+                    </div>
+                    <div class="comment-sec-main">
+                      <div class="comment-sec">
+                        <div class="comment">
+                          <p>
+                            Lorem ipsum dolor sit amet consectetur adipisicing
+                            elit. Tempora magnam minima harum, dignissimos
+                            ipsa vero sequi ipsam, distinctio quisquam quo
+                            cupiditate sed recusandae expedita quod iste
+                            maiores rerum. Eaque, dignissimos.
+                          </p>
+                        </div>
+                        <div class="reply">
+                          <button onclick="toggleDiv(this)">Reply</button>
+                        </div>
+                      </div>
+                      <div class="comment-box" id="comment-reply-box">
+                        <h3>Reply to post</h3>
+                        <p>
+                          Your email address will not be published. Required fields
+                          are marked<span>*</span>
+                        </p>
+                        <form method="POST">
+                          <textarea name="content" cols="40" rows="10" placeholder="Type your comment...." required
+                            id="id_content">
+    </textarea>
+                          <div class="grid-3">
+                            <input type="text" name="name" maxlength="200" placeholder="Name" required id="id_name">
+                            <input type="text" name="email" maxlength="200" placeholder="Email" required id="id_email">
+                            <input type="text" name="website" maxlength="200" placeholder="Website" id="id_website">
+                          </div>
+
+                          <button class="btn btn-primary rounded">
+                            Post Reply
+                          </button>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- user comment end -->
+                  <!-- user comment -->
+                  <div class="user-comment">
+                    <div class="author">
+                      <div class="profile-pic">
+                        <img src="../images/author.svg" alt="" />
+                      </div>
+                      <div class="details">
+                        <p>Author name</p>
+                        <small>June 20, 2023</small>
+                      </div>
+                    </div>
+                    <div class="comment-sec-main">
+                      <div class="comment-sec">
+                        <div class="comment">
+                          <p>
+                            Lorem ipsum dolor sit amet consectetur adipisicing
+                            elit. Tempora magnam minima harum, dignissimos
+                            ipsa vero sequi ipsam, distinctio quisquam quo
+                            cupiditate sed recusandae expedita quod
+                            iste maiores rerum. Eaque, dignissimos.
+                          </p>
+                        </div>
+                        <div class="reply">
+                          <button onclick="toggleDiv(this)">Reply</button>
+                        </div>
+
+                        <div class="comment-box" id="comment-reply-box">
+                          <h3>Reply to post</h3>
+                          <p>
+                            Your email address will not be published. Required fields
+                            are marked<span>*</span>
+                          </p>
+                          <form method="POST">
+                            <textarea name="content" cols="40" rows="10" placeholder="Type your comment...." required
+                              id="id_content">
+      </textarea>
+                            <div class="grid-3">
+                              <input type="text" name="name" maxlength="200" placeholder="Name" required id="id_name">
+                              <input type="text" name="email" maxlength="200" placeholder="Email" required
+                                id="id_email">
+                              <input type="text" name="website" maxlength="200" placeholder="Website" id="id_website">
+                            </div>
+
+                            <button class="btn btn-primary rounded">
+                              Post Reply
+                            </button>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- user comment end -->
+                </div>
+              </div>
+              <div class="comment-box">
+                <h3>Leave a new comment to this post</h3>
+                <p>
+                  Your email address will not be published. Required fields
+                  are marked<span>*</span>
+                </p>
+                <form action="">
+                  <textarea placeholder="Type your comment...."></textarea>
+                  <div class="grid-3">
+                    <input type="text" placeholder="Name" />
+                    <input type="temail" placeholder="Email" />
+                    <input type="url" placeholder="Website (optional)" />
+                  </div>
+                  <button class="btn btn-primary rounded">
+                    Post comment
+                  </button>
+                </form>
+              </div>
+            </div>
+          </section>
+        </div>
+        <!-- left layout end -->
+
+        <!-- right layout -->
+        <div class="right">
+          <div class="block">
+            <h2 class="title2">Most recent</h2>
+            <div class="recent-post">
+              <div class="rounded-img">
+                <img src="../images/post.png" alt="" />
+              </div>
+              <div class="recent-content">
+                <h3>
+                  A blog title and other stuffs will add here, also we can
+                  incluse.
+                </h3>
+                <a class="learn" href="#">Learn more
+                  <span class="material-icons"> trending_flat </span></a>
+              </div>
+            </div>
+            <div class="recent-post">
+              <div class="rounded-img">
+                <img src="../images/post.png" alt="" />
+              </div>
+              <div class="recent-content">
+                <h3>
+                  A blog title and other stuffs will add here, also we can
+                  incluse.
+                </h3>
+                <a class="learn" href="#">Learn more
+                  <span class="material-icons"> trending_flat </span></a>
+              </div>
+            </div>
+            <div class="recent-post">
+              <div class="rounded-img">
+                <img src="../images/post.png" alt="" />
+              </div>
+              <div class="recent-content">
+                <h3>
+                  A blog title and other stuffs will add here, also we can
+                  incluse.
+                </h3>
+                <a class="learn" href="#">Learn more
+                  <span class="material-icons"> trending_flat </span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="block r-blog">
+            <h2 class="title2">Related Blogs</h2>
+            <!-- card -->
+            <a href="#">
+              <div class="card">
+                <div class="post-img">
+                  <img src="../images/post.png" alt="" />
+                  <div class="tag">Tag name</div>
+                </div>
+                <div class="card-content">
+                  <h3>
+                    A blog title and other stuffs will add here, also we can
+                    include.
+                  </h3>
+                  <div class="author">
+                    <div class="profile-pic">
+                      <img src="../images/author.svg" alt="" />
+                    </div>
+                    <div class="details">
+                      <p>Author name</p>
+                      <small>June 20, 2022</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <!-- card end-->
+
+            <!-- card -->
+            <a href="#">
+              <div class="card">
+                <div class="post-img">
+                  <img src="../images/post.png" alt="" />
+                  <div class="tag">Tag name</div>
+                </div>
+                <div class="card-content">
+                  <h3>
+                    A blog title and other stuffs will add here, also we can
+                    include.
+                  </h3>
+                  <div class="author">
+                    <div class="profile-pic">
+                      <img src="../images/author.svg" alt="" />
+                    </div>
+                    <div class="details">
+                      <p>Author name</p>
+                      <small>June 20, 2023</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <!-- card end-->
+          </div>
+          <div class="block">
+            <h2 class="title2">Top category</h2>
+            <div class="card">
+              <h3>
+                A blog title and other stuffs will add here, lso we can
+                incluse.
+              </h3>
+              <p>
+                Lorem ipsum began as scrambled, nonsensical Latin derived from
+                Cicero's 1st-century BC text De Finibus Bonorum et Malorum.
+              </p>
+              <a class="learn" href="#">Learn more
+                <span class="material-icons"> trending_flat </span></a>
+            </div>
+            <div class="card">
+              <h3>
+                A blog title and other stuffs will add here, lso we can
+                incluse.
+              </h3>
+              <p>
+                Lorem ipsum began as scrambled, nonsensical Latin derived from
+                Cicero's 1st-century BC text De Finibus Bonorum et Malorum.
+              </p>
+              <a class="learn" href="#">Learn more
+                <span class="material-icons"> trending_flat </span></a>
+            </div>
+            <div class="card">
+              <h3>
+                A blog title and other stuffs will add here, lso we can
+                incluse.
+              </h3>
+              <p>
+                Lorem ipsum began as scrambled, nonsensical Latin derived from
+                Cicero's 1st-century BC text De Finibus Bonorum et Malorum.
+              </p>
+              <a class="learn" href="#">Learn more
+                <span class="material-icons"> trending_flat </span></a>
+            </div>
+          </div>
+        </div>
+        <!-- right layout end -->
+      </div>
+    </div>
+  </main>
+  <footer class="modern-footer">
+    <div class="footer-background"></div>
+    <div class="footer-pattern"></div>
+    <div class="footer-glow"></div>
+
+    <div class="container">
+      <div class="row">
+        <!-- About Section -->
+        <div class="col-12 col-lg-3 col-md-6">
+          <div class="footer-section">
+            <h3 class="footer-title">
+              <i class="fas fa-rocket"></i>
+              About VirtualSpace
+            </h3>
+            <p class="footer-description">
+              Your premier destination for job opportunities and professional networking. Connect with top employers and
+              advance your career with VirtualSpace.
+            </p>
+            <div class="social-links">
+              <a href="#" class="social-link">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-instagram"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-6 col-lg-2 col-md-3">
+          <div class="footer-section">
+            <h3 class="footer-title">
+              <i class="fas fa-link"></i>
+              Quick Links
+            </h3>
+            <ul class="footer-links">
+              <li><a href="#" class="footer-link">Home</a></li>
+              <li><a href="#" class="footer-link">Jobs</a></li>
+              <li><a href="#" class="footer-link">Blog</a></li>
+              <li><a href="#" class="footer-link">About Us</a></li>
+              <li><a href="#" class="footer-link">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Resources -->
+        <div class="col-6 col-lg-2 col-md-3">
+          <div class="footer-section">
+            <h3 class="footer-title">
+              <i class="fas fa-tools"></i>
+              Resources
+            </h3>
+            <ul class="footer-links">
+              <li><a href="#" class="footer-link">Career Tips</a></li>
+              <li><a href="#" class="footer-link">Resume Builder</a></li>
+              <li><a href="#" class="footer-link">Interview Prep</a></li>
+              <li><a href="#" class="footer-link">Salary Guide</a></li>
+              <li><a href="#" class="footer-link">Company Reviews</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Contact Us -->
+        <div class="col-12 col-lg-5 col-md-6">
+          <div class="footer-section">
+            <h3 class="footer-title">
+              <i class="fas fa-envelope"></i>
+              Contact Us
+            </h3>
+            <div class="contact-info">
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:info@virtualspace.com" class="contact-link">info@virtualspace.com</a>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <a href="tel:+1234567890" class="contact-link">+1 (234) 567-890</a>
+              </div>
+              <div class="address-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div class="address-text">
+                  123 Virtual Street, Digital City, DC 12345, United States
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Divider -->
+      <div class="footer-divider"></div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <p class="copyright">&copy; 2024 VirtualSpace. All rights reserved.</p>
+          </div>
+          <div class="col-md-6">
+            <div class="made-with">
+              Made with <i class="fas fa-heart"></i> for professionals
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../url.js" id="url"></script>
+</body>
+
+</html>

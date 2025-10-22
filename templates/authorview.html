@@ -1,0 +1,342 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+<style>
+    /* Professional Author Page Styling - Matching Profile Page */
+    body {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 50%, #dee2e6 100%);
+        font-family: 'Poppins', sans-serif;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    /* Professional container styling */
+    .author-page-container {
+        padding: 2rem 0;
+        position: relative;
+        z-index: 1;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .container {
+        /* Inherit base template container styles */
+    }
+
+    .jumbotron {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    @keyframes shimmer {
+
+        0%,
+        100% {
+            transform: translateX(-100%);
+        }
+
+        50% {
+            transform: translateX(100%);
+        }
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(15px);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow: hidden;
+        position: relative;
+        height: 100%;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-body {
+        padding: 2.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    /* Author Info Styling - Matching Profile Page */
+    .author-info {
+        background: linear-gradient(135deg, rgba(40, 167, 69, 0.05), rgba(32, 201, 151, 0.05));
+        border-radius: 16px;
+        padding: 1.5rem;
+        border: 1px solid rgba(40, 167, 69, 0.1);
+    }
+
+    .author-info p {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        padding: 1rem 1.2rem;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 12px;
+        border-left: 4px solid #28a745;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #333;
+    }
+
+    .author-info p span {
+        color: #333;
+        font-weight: 500;
+    }
+
+    .author-info p:hover {
+        transform: translateX(3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .author-info strong {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 700;
+        min-width: 120px;
+    }
+
+    .author-info .social-link {
+        color: #28a745 !important;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        display: inline-block;
+    }
+
+    .author-info .social-link:hover {
+        color: #20c997 !important;
+        text-shadow: 0 0 8px rgba(40, 167, 69, 0.3);
+    }
+
+    /* Ensure email is visible */
+    .author-info p a[href^="mailto:"] {
+        color: #28a745 !important;
+        text-decoration: none;
+        font-weight: 500;
+        display: inline-block;
+    }
+
+    .author-info p a[href^="mailto:"]:hover {
+        color: #20c997 !important;
+        text-decoration: underline;
+    }
+
+    /* Ensure email is visible */
+    .author-info p a[href^="mailto:"] {
+        color: #28a745 !important;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .author-info p a[href^="mailto:"]:hover {
+        color: #20c997 !important;
+        text-decoration: underline;
+    }
+
+    /* Author Image Styling */
+    .author-image-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        position: relative;
+    }
+
+    .author-image {
+        border-radius: 50%;
+        height: 280px;
+        width: 280px;
+        object-fit: cover;
+        display: block;
+        margin: 0 auto;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        border: 5px solid rgba(255, 255, 255, 0.9);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .author-image:hover {
+        transform: scale(1.02);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        border-color: #28a745;
+    }
+
+    /* Page Title - Matching Profile Page */
+    .page-title {
+        background: linear-gradient(135deg, #495057, #6c757d);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 800;
+        margin-bottom: 2rem;
+        font-size: 2.2rem;
+        text-align: center;
+        position: relative;
+    }
+
+    .page-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, #495057, #6c757d);
+        border-radius: 2px;
+    }
+
+    /* Responsive Design - Matching Profile Page */
+    @media (max-width: 768px) {
+        .jumbotron {
+            padding: 2rem;
+        }
+
+        .author-image {
+            height: 220px;
+            width: 220px;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+        }
+
+        .author-info p {
+            font-size: 1rem;
+            padding: 0.8rem 1rem;
+        }
+
+        .author-info strong {
+            min-width: 100px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .jumbotron {
+            padding: 1.5rem;
+        }
+
+        .author-image {
+            height: 200px;
+            width: 200px;
+        }
+
+        .page-title {
+            font-size: 1.6rem;
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            padding: 0.6rem 0.8rem;
+        }
+
+        .author-info strong {
+            min-width: 80px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+<div class="container author-page-container">
+    <h1 class="page-title">Author Profile</h1>
+
+    <div class="jumbotron">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="author-info">
+
+                            <p>
+                                <strong>Author's Name:</strong>
+                                <span>{{ author_details.user.username }}</span>
+                            </p>
+                            <p>
+                                <strong>Email:</strong>
+                                {% if author_details.user.email %}
+                                <a href="mailto:{{ author_details.user.email }}" class="social-link">{{
+                                    author_details.user.email }}</a>
+                                {% else %}
+                                <span style="color: #999;">No email available</span>
+                                {% endif %}
+                            </p>
+                            <p>
+                                <strong>Address:</strong>
+                                <span>{{ author_details.address }}</span>
+                            </p>
+                            {% if author_details.linkedin %}
+                            <p>
+                                <strong>LinkedIn:</strong>
+                                <a href="{{ author_details.linkedin }}" class="social-link" target="_blank">{{
+                                    author_details.linkedin }}</a>
+                            </p>
+                            {% endif %}
+                            {% if author_details.facebook %}
+                            <p>
+                                <strong>Facebook:</strong>
+                                <a href="{{ author_details.facebook }}" class="social-link" target="_blank">{{
+                                    author_details.facebook }}</a>
+                            </p>
+                            {% endif %}
+                            {% if author_details.instagram %}
+                            <p>
+                                <strong>Instagram:</strong>
+                                <a href="{{ author_details.instagram }}" class="social-link" target="_blank">{{
+                                    author_details.instagram }}</a>
+                            </p>
+                            {% endif %}
+                            {% if author_details.twitter %}
+                            <p>
+                                <strong>Twitter:</strong>
+                                <a href="{{ author_details.twitter }}" class="social-link" target="_blank">{{
+                                    author_details.twitter }}</a>
+                            </p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="author-image-container">
+                            {% if author_details.user_img %}
+                            <img src="{{ author_details.user_img.url }}" alt="Author Image" class="author-image">
+                            {% else %}
+                            <img src="{% static 'images/image.png' %}" alt="Default Author Image" class="author-image">
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

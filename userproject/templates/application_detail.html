@@ -1,0 +1,312 @@
+{% extends 'base.html' %}
+
+{% block title %}Application Details{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h3 class="mb-0">Application Details</h3>
+                    <p class="mb-0">{{ application.jobtitle.job_title }} at {{ application.jobtitle.company }}</p>
+                </div>
+                <div class="card-body">
+
+                    <!-- Application Status -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="alert alert-{{ application.status|yesno:'success,warning,info' }}">
+                                <strong>Status:</strong>
+                                <span
+                                    class="badge badge-{{ application.status|yesno:'success,warning,info' }} text-uppercase">
+                                    {{ application.status }}
+                                </span>
+                                <small class="float-right">Applied on: {{ application.application_date|date:"F d, Y"
+                                    }}</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personal Information -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="border-bottom pb-2">Personal Information</h4>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Full Name:</strong> {{ application.get_full_name }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Email:</strong> {{ application.email }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Phone:</strong> {{ application.phone }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Date of Birth:</strong> {{ application.date_of_birth|default:"Not provided" }}
+                        </div>
+                        <div class="col-12">
+                            <strong>Address:</strong> {{ application.address|default:"Not provided" }}
+                        </div>
+                        <div class="col-md-4">
+                            <strong>City:</strong> {{ application.city|default:"Not provided" }}
+                        </div>
+                        <div class="col-md-4">
+                            <strong>State:</strong> {{ application.state|default:"Not provided" }}
+                        </div>
+                        <div class="col-md-4">
+                            <strong>Country:</strong> {{ application.country|default:"Not provided" }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Pincode:</strong> {{ application.pincode|default:"Not provided" }}
+                        </div>
+                    </div>
+
+                    <!-- Professional Information -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="border-bottom pb-2">Professional Information</h4>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Current Company:</strong> {{ application.current_company|default:"Not provided" }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Current Position:</strong> {{ application.current_position|default:"Not provided" }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Experience:</strong> {{ application.get_experience_years_display }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Notice Period:</strong> {{ application.notice_period|default:"Not specified" }}
+                        </div>
+                    </div>
+
+                    <!-- Education Details -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="border-bottom pb-2">Education Details</h4>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Highest Education:</strong> {{ application.get_highest_education_display }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Degree:</strong> {{ application.degree }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Specialization:</strong> {{ application.specialization|default:"Not specified" }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>University:</strong> {{ application.university|default:"Not specified" }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Graduation Year:</strong> {{ application.graduation_year|default:"Not specified" }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Post Graduation:</strong> {{ application.pg|default:"Not specified" }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Pre-University:</strong> {{ application.PU }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>School:</strong> {{ application.school }}
+                        </div>
+                    </div>
+
+                    <!-- Skills and Additional Information -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="border-bottom pb-2">Skills and Additional Information</h4>
+                        </div>
+                        <div class="col-12">
+                            <strong>Skills:</strong>
+                            {% if application.skills %}
+                            <p>{{ application.skills }}</p>
+                            {% else %}
+                            <p>Not specified</p>
+                            {% endif %}
+                        </div>
+                        <div class="col-12">
+                            <strong>Certifications:</strong>
+                            {% if application.certifications %}
+                            <p>{{ application.certifications }}</p>
+                            {% else %}
+                            <p>Not specified</p>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Languages Known:</strong> {{ application.languages_known|default:"Not specified" }}
+                        </div>
+                    </div>
+
+                    <!-- Documents -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="border-bottom pb-2">Documents</h4>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Resume:</strong>
+                            {% if application.resume %}
+                            <a href="{{ application.resume.url }}" target="_blank" class="btn btn-sm btn-primary">
+                                <i class="fas fa-download"></i> Download Resume
+                            </a>
+                            {% else %}
+                            <span class="text-muted">Not uploaded</span>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Cover Letter:</strong>
+                            {% if application.cover_letter %}
+                            <a href="{{ application.cover_letter.url }}" target="_blank" class="btn btn-sm btn-primary">
+                                <i class="fas fa-download"></i> Download Cover Letter
+                            </a>
+                            {% else %}
+                            <span class="text-muted">Not uploaded</span>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Portfolio:</strong>
+                            {% if application.portfolio %}
+                            <a href="{{ application.portfolio.url }}" target="_blank" class="btn btn-sm btn-primary">
+                                <i class="fas fa-download"></i> Download Portfolio
+                            </a>
+                            {% else %}
+                            <span class="text-muted">Not uploaded</span>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Certificates:</strong>
+                            {% if application.certificates %}
+                            <a href="{{ application.certificates.url }}" target="_blank" class="btn btn-sm btn-primary">
+                                <i class="fas fa-download"></i> Download Certificates
+                            </a>
+                            {% else %}
+                            <span class="text-muted">Not uploaded</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- PDF Download Button -->
+                    <div class="row mb-4">
+                        <div class="col-12 text-center">
+                            <a href="{% url 'jobpostdata:download_application_pdf' application.id %}"
+                                class="btn btn-success download-pdf-btn" data-application-id="{{ application.id }}">
+                                <i class="fas fa-file-pdf"></i> Download Application as PDF
+                            </a>
+                            <a href="{% url 'jobpostdata:download_application_pdf' application.id %}" 
+                               class="btn btn-outline-success ml-2" 
+                               download="job_application_{{ application.id }}.pdf">
+                                <i class="fas fa-download"></i> Direct Download
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Additional Notes -->
+                    {% if application.notes %}
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="border-bottom pb-2">Additional Notes</h4>
+                            <p>{{ application.notes }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Action Buttons -->
+                    <div class="row">
+                        <div class="col-12 text-center">
+                            <a href="{% url 'jobpostdata:appliedjobs' %}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to Applications
+                            </a>
+                            <a href="{% url 'jobpostdata:jobdetails' %}" class="btn btn-primary ml-2">
+                                <i class="fas fa-search"></i> Browse More Jobs
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    }
+
+    .border-bottom {
+        border-color: #dee2e6 !important;
+    }
+
+    .badge {
+        font-size: 0.8em;
+    }
+
+    .alert {
+        border-radius: 8px;
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Handle PDF download buttons
+    const downloadButtons = document.querySelectorAll('.download-pdf-btn');
+    
+    downloadButtons.forEach(button => {
+        button.addEventListener('click', function (e) {
+            e.preventDefault();
+            
+            const applicationId = this.getAttribute('data-application-id');
+            const downloadUrl = this.getAttribute('href');
+            
+            // Show loading state
+            const originalText = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading...';
+            this.disabled = true;
+            
+            // Method 1: Try fetch with blob
+            fetch(downloadUrl)
+                .then(response => {
+                    if (response.ok) {
+                        return response.blob();
+                    }
+                    throw new Error('Network response was not ok');
+                })
+                .then(blob => {
+                    // Create download link
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.style.display = 'none';
+                    a.href = url;
+                    a.download = `job_application_${applicationId}.pdf`;
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                    
+                    // Restore button state
+                    this.innerHTML = originalText;
+                    this.disabled = false;
+                })
+                .catch(error => {
+                    console.error('Download failed:', error);
+                    
+                    // Method 2: Fallback to iframe
+                    const iframe = document.createElement('iframe');
+                    iframe.style.display = 'none';
+                    iframe.src = downloadUrl;
+                    document.body.appendChild(iframe);
+                    
+                    setTimeout(() => {
+                        document.body.removeChild(iframe);
+                        this.innerHTML = originalText;
+                        this.disabled = false;
+                    }, 2000);
+                });
+        });
+    });
+});
+</script>
+{% endblock %}
